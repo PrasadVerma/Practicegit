@@ -9,8 +9,6 @@ import dotenv from 'dotenv';
 // import path from 'path';
 const env = process.env.ENV;
 dotenv.config({ path: `./env/.env.${env}` });
-console.log(process.env.ENV);
-// import { env } from "process";
 
 /**
  * See https://playwright.dev/docs/test-configuration.
