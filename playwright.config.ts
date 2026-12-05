@@ -9,8 +9,6 @@ import dotenv from 'dotenv';
 // import path from 'path';
 const env = process.env.ENV;
 dotenv.config({ path: `./env/.env.${env}` });
-console.log(process.env.ENV);
-// import { env } from "process";
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -24,7 +22,7 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 1 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 4 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [['html'],
              ['list']],
