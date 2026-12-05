@@ -1,5 +1,4 @@
 import { Locator, Page } from "@playwright/test";
-import { env } from "process";
 
 export class BasePage {
     readonly page: Page;
@@ -19,7 +18,7 @@ export class BasePage {
     }
 
     async openAuthenticatedDashboard(): Promise<void> {
-        const appOrigin = new URL(env.URL!).origin;
-        await this.page.goto(`${appOrigin}/web/index.php/dashboard/index`);
+        // const appOrigin = new URL(env./URL!).origin;
+        await this.page.goto(`${process.env.URL}/web/index.php/dashboard/index`);
     }
 }

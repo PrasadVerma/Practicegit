@@ -7,8 +7,10 @@ import dotenv from 'dotenv';
  */
 // import dotenv from 'dotenv';
 // import path from 'path';
-dotenv.config({ path: `./env/.env` });
-import { env } from "process";
+const env = process.env.ENV;
+dotenv.config({ path: `./env/.env.${env}` });
+console.log(process.env.ENV);
+// import { env } from "process";
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -30,8 +32,8 @@ export default defineConfig({
   globalSetup: require.resolve("./global-setup"),
   globalTeardown: require.resolve("./global-teardown"),
   use: {
-    storageState: env.STORAGE_STATE_PATH,
-    baseURL: new URL(env.URL ?? 'https://opensource-demo.orangehrmlive.com').origin,
+    storageState: process.env.STORAGE_STATE_PATH,
+    baseURL: process.env.URL,
     screenshot: 'on',
     video: 'retain-on-failure',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
