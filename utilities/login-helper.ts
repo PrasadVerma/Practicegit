@@ -5,7 +5,7 @@ export async function initialLogin(): Promise<void> {
     const browser = await chromium.launch();
     const page = await browser.newPage();
     await page.goto(process.env.URL!, { waitUntil: "domcontentloaded", timeout: 60000 });
-    console.log(process.env.USER!);
+    console.log(`user is ${process.env.USER!}`);
     console.log(process.env.PASSWORD!);
     await page.getByPlaceholder("Username").fill(process.env.USER!);
     await page.getByPlaceholder("Password").fill(process.env.PASSWORD!);
