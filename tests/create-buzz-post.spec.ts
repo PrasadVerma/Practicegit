@@ -7,7 +7,7 @@ import postData from "../test-data/create-buzz-post.json";
 
 test.describe("Create Buzz post @SMOKE", () => {
     postData.forEach((BuzzPost,index)=>{
-        test.only(`posts and validates data set-${index + 1}`, async ({ buzzPage }) => {
+        test(`posts and validates data set-${index + 1}`, async ({ buzzPage }) => {
             const typedBuzzPost: BuzzPostData = BuzzPost;
             const uniqueMessage = `${typedBuzzPost.message} ${Date.now()}`;
             await buzzPage.navigateToBuzz();
