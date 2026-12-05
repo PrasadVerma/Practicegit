@@ -2,7 +2,7 @@ import { expect, test } from "../fixtures/custom-fixtures";
 import { EmployeeData } from "../interfaces";
 import employeeData from "../test-data/create-employee.json";
 const typedEmployee: EmployeeData[] = employeeData;
-test.describe("Create employee @regression", () => {
+test.describe("Create employee @SMOKE", () => {
     for (const employeeDataSet of typedEmployee) {
         test(`creates and finds data set ${employeeDataSet.firstName} by ID`, async ({ pimPage }) => {
             // const typedEmployee: EmployeeData = employeeDataSet;

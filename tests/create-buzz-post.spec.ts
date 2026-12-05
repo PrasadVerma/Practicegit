@@ -5,7 +5,7 @@ import postData from "../test-data/create-buzz-post.json";
 // const data:BuzzPostData = postData
 
 
-test.describe("Create Buzz post @regression", () => {
+test.describe("Create Buzz post @SMOKE", () => {
     postData.forEach((BuzzPost,index)=>{
         test.only(`posts and validates data set-${index + 1}`, async ({ buzzPage }) => {
             const typedBuzzPost: BuzzPostData = BuzzPost;
